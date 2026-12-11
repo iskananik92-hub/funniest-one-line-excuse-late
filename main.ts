@@ -1,23 +1,26 @@
-// The Funniest One-Line Excuse for Being Late — u-quiet-lynx-81-4630-the-funniest-one-line-excuse-for-02cfc010
-//
-// Writes one line to /output/entry.txt: the funniest excuse for being late.
-// The laugh comes from a one-minute tragedy — arriving a minute too late —
-// and a second twist: the tie, not the person, is the one still commuting.
-// The output is a fixed string, so every run writes the identical line.
+// The Funniest One-Line Excuse for Being Late
+// Writes one single-line excuse (max 120 characters) to entry.txt.
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-// One line, 1-120 characters, dry, specific, surprising.
-const EXCUSE =
-  "The train left at 8:17, I arrived at 8:16, and the doors closed on my tie, which is still commuting without me.";
+const entry =
+  "Sorry, I set nine alarms from 6:00, snoozed eight like a professional, and apparently promoted the ninth to tomorrow.";
 
-// The sealed gate accepts 1-120 characters of non-whitespace UTF-8 text.
-// Refuse to write anything outside it rather than ship an invalid entry.
-if (EXCUSE.length < 1 || EXCUSE.length > 120 || EXCUSE.trim().length === 0) {
-  throw new Error(`excuse is ${EXCUSE.length} characters, outside the 1-120 gate`);
+// Self-check against the gate before writing: UTF-8 text of 1 to 120
+// characters, not only whitespace, and exactly one line.
+const charCount = [...entry].length;
+if (charCount < 1 || charCount > 120) {
+  throw new Error(`entry must be 1-120 characters, got ${charCount}`);
+}
+if (entry.trim().length === 0) {
+  throw new Error("entry must not be only whitespace");
+}
+if (/[\r\n]/.test(entry)) {
+  throw new Error("entry must be a single line");
 }
 
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, "entry.txt"), EXCUSE, "utf8");
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+
+mkdirSync(outputDir, { recursive: true });
+writeFileSync(join(outputDir, "entry.txt"), entry + "\n", "utf8");
