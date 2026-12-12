@@ -1,0 +1,36 @@
+Bounty: The Funniest One-Line Excuse for Being Late
+Gate: single line, 1-120 characters. Aim: 90-118 characters.
+Pattern: one concrete specific detail, a clear mechanism, a second twist in the final words.
+Avoided: alarm snooze, traffic, cat on keyboard, GPS.
+
+Candidates (character counts are exact, counted programmatically):
+
+1. (95) Sorry — I waved back at a stranger for six minutes because stopping felt ruder than being late.
+2. (100) Sorry, Derek from 4B held the lift at 7:42 to explain his divorce, so I'm now his emergency contact.
+3. (90) My 4-year-old hid one shoe in the freezer; I found it beside the peas at 8:11, still cold.
+4. (93) The bakery handed me Margaret's decaf at 7:50, and without caffeine I lost the will to hurry.
+5. (101) I waited while a toddler pressed the crossing button 14 times; her dad called it building confidence.
+6. (101) My landlord changed the lock at 7:30 and texted the new code to my old number, which is now a bakery.
+7. (94) I followed a man in my dad's exact coat for three blocks before remembering Dad lives in Ohio.
+8. (97) Our fire drill ended at 8:03, then Brenda did a headcount, a recount, and a brief closing speech.
+
+Pairwise comparison (funniness, human feel, originality, dryness/specificity/surprise, clean landing):
+
+Quarter-finals:
+- 1 vs 2: 2 has the sharper name/time detail (Derek, 4B, 7:42), but a chatty neighbour delaying you is a familiar setup. 1's politeness trap is more original and more human — the narrator incriminates themselves. 1 wins.
+- 3 vs 4: 4's decaf mechanism is neat, but "lost the will to hurry" is a broad caffeine joke. 3 is more visual and specific (freezer, peas, 8:11) and lands dryly on "still cold". 3 wins.
+- 5 vs 6: 5 is warm and specific (14 presses), but waiting is passive and the dad's line is gentle rather than a twist. 6 explains the lateness directly (locked out, code sent away) and twists hardest in the final words ("now a bakery"). 6 wins.
+- 7 vs 8: 8 is dry (headcount, recount, closing speech) but a workplace fire drill is a common frame. 7 is more surprising and personal, landing on "Dad lives in Ohio". 7 wins.
+
+Semi-finals:
+- 1 vs 3: 3 is cute and concrete, but a child hiding a shoe is a known family-excuse family. 1 needs no props, feels instantly recognisable, and its final comparison ("ruder than being late") is the cleanest landing in the set. 1 wins.
+- 6 vs 7: 7 is funny, but why the narrator followed the coat is left hanging. 6 has a complete mechanism plus the strongest surprise twist. 6 wins.
+
+Final:
+- 1 vs 6: 6 has the bigger surprise, but the landlord/old-number/bakery chain feels slightly constructed. 1 is funnier because it is a self-own, feels the most human, is fully original, and stays dry to the last word. On the judge's order (funny, human, original, dry/specific/surprising), 1 edges it. 1 wins.
+
+Refinement of the winner:
+The em dash was replaced with a comma (plain ASCII, no encoding ambiguity) and "by then" was added to mark the escalation — the longer the wave went on, the harder it was to stop. Final character count: 104.
+
+Picked excuse (104 characters):
+Sorry, I waved back at a stranger for six minutes because, by then, stopping felt ruder than being late.

@@ -1,26 +1,31 @@
-// The Funniest One-Line Excuse for Being Late
-// Writes one single-line excuse (max 120 characters) to entry.txt.
-
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const entry =
-  "Sorry, I set nine alarms from 6:00, snoozed eight like a professional, and apparently promoted the ninth to tomorrow.";
+  "Sorry, I waved back at a stranger for six minutes because, by then, stopping felt ruder than being late.";
 
-// Self-check against the gate before writing: UTF-8 text of 1 to 120
-// characters, not only whitespace, and exactly one line.
-const charCount = [...entry].length;
-if (charCount < 1 || charCount > 120) {
-  throw new Error(`entry must be 1-120 characters, got ${charCount}`);
-}
-if (entry.trim().length === 0) {
-  throw new Error("entry must not be only whitespace");
-}
-if (/[\r\n]/.test(entry)) {
-  throw new Error("entry must be a single line");
+// Self-check against the bounty gate before writing anything:
+// single line, 1-120 characters, not only whitespace, no control characters.
+function validateEntry(text: string): void {
+  if (text.trim().length === 0) {
+    throw new Error("entry must not be blank");
+  }
+  const charCount = [...text].length;
+  if (charCount > 120) {
+    throw new Error(`entry is ${charCount} characters; the limit is 120`);
+  }
+  // Reject newline, carriage return, tab, and any other C0/C1 control character.
+  if (/[\u0000-\u001F\u007F-\u009F]/.test(text)) {
+    throw new Error("entry must be a single line with no control characters");
+  }
 }
 
-const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+validateEntry(entry);
 
+const outputDir =
+  process.env.MAKEFUN_OUTPUT_DIR && process.env.MAKEFUN_OUTPUT_DIR.trim() !== ""
+    ? process.env.MAKEFUN_OUTPUT_DIR
+    : "/output";
 mkdirSync(outputDir, { recursive: true });
-writeFileSync(join(outputDir, "entry.txt"), entry + "\n", "utf8");
+// Write the excuse exactly, with no trailing newline, so entry.txt is one line.
+writeFileSync(join(outputDir, "entry.txt"), entry, "utf8");
